@@ -39,3 +39,7 @@
 将预测的结果与实际结果可视化，形成曲线图，直观比较两者之间的差异。这一步用到了曲线图组件。
 如上图，需要指定生成图像的标题，以及数值的单位，同时也需要指定曲线图的X，Y轴，Y轴的列可以指定多个，效果如下：
 ![可视化](https://github.com/xuelang-group/suanpan-docs/blob/master/pictures/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E6%A8%A1%E6%9D%BF/3900/8.png)
+
+* 演示视频
+
+[项目视频](https://suanpan-public.oss-cn-shanghai.aliyuncs.com/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E6%A8%A1%E6%9D%BF.mp4)
