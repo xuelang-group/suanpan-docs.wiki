@@ -22,9 +22,11 @@
 ![字段设置](https://github.com/xuelang-group/suanpan-docs/blob/master/pictures/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E6%A8%A1%E6%9D%BF/3900/5.png)
 
 其次再填写模型的一些参数（参数都有默认值），模型在指定完字段后，即可运行，如下图：
+
 ![参数设置](https://github.com/xuelang-group/suanpan-docs/blob/master/pictures/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E6%A8%A1%E6%9D%BF/3900/6.png)
 
 当数据量比较大，或者模型支持多进程的时候，可以对该节点进行调优，如下图，可以调节节点可以使用的CPU以及内存资源，默认为1 核，1G的资源
+
 ![调优](https://github.com/xuelang-group/suanpan-docs/blob/master/pictures/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E6%A8%A1%E6%9D%BF/3900/7.png)
 
 * 模型预测
@@ -35,7 +37,5 @@
 * 结果可视化
 
 将预测的结果与实际结果可视化，形成曲线图，直观比较两者之间的差异。这一步用到了曲线图组件。
-![可视化设置](https://github.com/xuelang-group/suanpan-docs/blob/master/pictures/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E6%A8%A1%E6%9D%BF/3900/8.png)
-
 如上图，需要指定生成图像的标题，以及数值的单位，同时也需要指定曲线图的X，Y轴，Y轴的列可以指定多个，效果如下：
-![可视化](https://github.com/xuelang-group/suanpan-docs/blob/master/pictures/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E6%A8%A1%E6%9D%BF/3900/9.png)
+![可视化](https://github.com/xuelang-group/suanpan-docs/blob/master/pictures/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E6%A8%A1%E6%9D%BF/3900/8.png)
