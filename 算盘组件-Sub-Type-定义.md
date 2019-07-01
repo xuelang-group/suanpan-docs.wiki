@@ -51,6 +51,8 @@ sys.
 dw.table
 
 storage.files
+storage.files.code # NEW
+storage.files.image # NEW
 storage.json
 storage.json.list # NEW
 storage.json.list.code.keras # NEW
