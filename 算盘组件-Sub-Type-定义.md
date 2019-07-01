@@ -51,17 +51,18 @@ sys.
 dw.table
 
 storage.files
-storage.files.code # NEW
-storage.files.image # NEW
-storage.json
-storage.json.list # NEW
-storage.json.list.code.keras # NEW
+storage.files.code # 代码文件/文件夹
+storage.files.image # 图片文件/文件夹
+storage.json # 通用json类
+storage.json.list # json数据为一个list
+storage.json.list.code.keras # 一个list，每个元素为一段Keras相关的Python代码。
 storage.csv
 storage.npy
 storage.txt
-storage.model
+storage.model # 通用模型
 storage.image
 
+# memory 为流计算数据
 memory.json
 memory.npy
 memory.number
@@ -70,12 +71,12 @@ memory.float
 memory.string
 memory.base64
 memory.base64img
-memory.bool  # NEW
-none.input # NEW
-none.output # NEW
+memory.bool
+none.input # 留空的输入端子
+none.output # 留空的输出端子
 
 model.tensorflow
-model.keras
+model.keras # Keras h5 文件
 model.pytorch
 model.sklearn
 
