@@ -52,6 +52,7 @@ dw.table
 
 storage.files
 storage.json
+storage.json.list # NEW
 storage.csv
 storage.npy
 storage.txt
