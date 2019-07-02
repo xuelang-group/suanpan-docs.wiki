@@ -70,6 +70,7 @@ memory.npy
 memory.npy.signal # 代表一个时域信号的Numpy数组，1D (N,) 或 2D (N, #信号通道数)
 memory.npy.xy # xy 数据，shape=(2, N)，用于画图或分析。
 memory.npy.image # 代表一张图片的Npy数组，shape=(W,H,3)
+memory.npy.spectrogram # 代表频谱数据的Npy数组，可以为stft，梅尔或其他频谱数据。shape=(# of bins, time steps)
 memory.number
 memory.int
 memory.float
