@@ -65,6 +65,7 @@ storage.image
 
 # memory 为流计算数据
 memory.json
+memory.json.int # 只有一个int数值的json
 memory.json.singal.meta # 时域信号Meta data，至少包含一个key，采样率“sampleRate”，值为正数。
 memory.npy
 memory.npy.signal # 代表一个时域信号的Numpy数组，1D (N,) 或 2D (N, #信号通道数)
