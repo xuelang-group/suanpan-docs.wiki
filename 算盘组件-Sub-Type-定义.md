@@ -56,6 +56,7 @@ storage.files.image # 图片文件/文件夹
 storage.json # 通用json类
 storage.json.list # json数据为一个list
 storage.json.list.code.keras # 一个list，每个元素为一段Keras相关的Python代码。
+storage.json.list.code.keras.model # 一个list，每个元素为一段Keras相关的Python代码，整合后的代码是一个Keras模型。
 storage.csv
 storage.npy # Numpy数组
 storage.txt
