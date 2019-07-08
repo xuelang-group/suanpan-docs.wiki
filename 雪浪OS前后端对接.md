@@ -6,9 +6,11 @@
 
 修改项目代码，是的如下代码片段出现在前端打包后的 index.html 中。
 
+```html
     <script>
     window.appConfig = {url: '{{host}}', appId: '{{appId}}', nodeId: '{{nodeId}}'}
     </script>
+```
 
 对于使用 ant design pro 的项目，修改的方法是在 document.ejs 中添加。
 
@@ -18,7 +20,7 @@ server.js 文件在使用 express 对外提供服务前，会依据算盘传入�
 
 @邱林豪 把文件上传一下，完善。
 
-![](todo.png)
+![](https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/pictures/xuelang-os/wechat-front.png)
 
 ## 2.初始化 sp 对象
 
@@ -83,7 +85,7 @@ Java 后端使用 suanpan-java-sdk 对接算盘中基于 Redis stream 的消息�
 
 这是目前雪浪OS后端的代码，可以进行参考。
 
-[spos-backend.zip](todo)
+[spos-backend.zip](https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/attachments/xuelang-os/spos-backend-2019-07-08.zip)
 
 下面会先介绍一下代码中如何与前端进行交互。
 
