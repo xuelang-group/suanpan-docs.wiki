@@ -1,5 +1,9 @@
 # 雪浪OS对接
 
+## 0. 算盘前期准备
+
+todo
+
 ## 1. 准确前端镜像
 
 ### 1.1 设置算盘变量占位符
@@ -7,9 +11,9 @@
 修改项目代码，是的如下代码片段出现在前端打包后的 index.html 中。
 
 ```html
-    <script>
+<script>
     window.appConfig = {url: '{{host}}', appId: '{{appId}}', nodeId: '{{nodeId}}'}
-    </script>
+</script>
 ```
 
 对于使用 ant design pro 的项目，修改的方法是在 document.ejs 中添加。
@@ -20,7 +24,7 @@ server.js 文件在使用 express 对外提供服务前，会依据算盘传入�
 
 @邱林豪 把文件上传一下，完善。
 
-![](https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/pictures/xuelang-os/wechat-front.png)
+<div><img width="350" height="350" src="https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/pictures/xuelang-os/wechat-front.png"/></div>
 
 ## 2.初始化 sp 对象
 
@@ -29,15 +33,15 @@ server.js 文件在使用 express 对外提供服务前，会依据算盘传入�
 ### 2.1 引入 sp 资源文件
 
 ```html
-    <script src="/common_public/dashboard/suanpan-sdk-js.min.js"></script>
+<script src="/common_public/dashboard/suanpan-sdk-js.min.js"></script>
 ```
 ### 2.2 构造函数
 
 ```javascript
-    window.spSocket = window.sp({
-        url: window.appConfig.url,
-        path: `/socket/${window.appConfig.appId}`
-     });
+window.spSocket = window.sp({
+    url: window.appConfig.url,
+    path: `/socket/${window.appConfig.appId}`
+    });
 ```
 
 通过替换后的 url 以及 appId 生成 spSocket。
@@ -45,12 +49,12 @@ server.js 文件在使用 express 对外提供服务前，会依据算盘传入�
 ### 2.3 订阅消息
 
 ```javascript
-    window.spSocket.subscribe({
-        eventName: `call-${window.appConfig.nodeId}`,
-        callback: function (data) {
-          console.log(data);
-        }
-    });
+window.spSocket.subscribe({
+    eventName: `call-${window.appConfig.nodeId}`,
+    callback: function (data) {
+        console.log(data);
+    }
+});
 ```
 
 每当后端返回新消息，spSockert 的 subscribe 方法中 传入的 callback 就会被执行。
@@ -58,18 +62,18 @@ server.js 文件在使用 express 对外提供服务前，会依据算盘传入�
 ### 2.4 发送消息
 
 ```javascript
-    const userInstalledData = {
-        event: 'queryInstalledApps',
-        data: { id: '123' }
+const userInstalledData = {
+    event: 'queryInstalledApps',
+    data: { id: '123' }
+}
+
+window.spSocket.send({
+    eventName: `call-${window.appConfig.nodeId}`,
+    data: {
+    success :true,
+    out1: JSON.stringify(userInstalledData),
     }
-    
-    window.spSocket.send({
-      eventName: `call-${window.appConfig.nodeId}`,
-      data: {
-        success :true,
-        out1: JSON.stringify(userInstalledData),
-      }
-    });
+});
 ```
 
 spSocket 的 send 方法用于前端主动向后端传递消息。
@@ -92,58 +96,58 @@ Java 后端使用 suanpan-java-sdk 对接算盘中基于 Redis stream 的消息�
 ### 3.1 subscribeQueue
 
 ```java
-    public class ApplicationStartup implements ApplicationListener<ApplicationReadyEvent> {
-    
-        @Autowired
-        private GlobalEnv globalEnv;
-        @Autowired
-        private AliyunStoreOption aliyunStoreOption;
-        @Autowired
-        private StreamOption streamOption;
-        @Autowired
-        private MessageRecvHandler messageRecvHandler;
-        @Autowired
-        private UserAppService userAppService;
-    
-        private void subscribeToMq() {
-            MqClient mqClient = streamOption.buildRedisClient();
-            Consumer consumer = Consumer.builder()
-                    .queue(streamOption.getRecvQueue())
-                    .group(streamOption.getNodeGroup())
-                    .name(streamOption.getNodeId())
-                    .delay(streamOption.getRecvQueueDelay())
-                    .build();
-            log.info("subscribe queue: {}, group: {}, consumer: {}",
-                    consumer.getQueue(), consumer.getGroup(), consumer.getName());
-    
-            mqClient.subscribeQueue(
-                    consumer,
-                    this.messageRecvHandler,
-                    new LogExceptionMessageHandler()
-            );
-        }
-    
-        @Override
-        public void onApplicationEvent(ApplicationReadyEvent applicationReadyEvent) {
-            loggingInputOptions();
-    
-            userAppService.syncInitialAppInformation();
-            log.info("app data synced to aliyun oss");
-    
-            ExecutorService executorService = Executors.newFixedThreadPool(1);
-            Future future = executorService.submit(this::subscribeToMq);
-            try {
-                future.get();
-            } catch (Exception e) {
-                throw new RuntimeException(e);
-            }
-            executorService.shutdown();
-        }
-    
-        private void loggingInputOptions() {
-            ...
-        }
+public class ApplicationStartup implements ApplicationListener<ApplicationReadyEvent> {
+
+    @Autowired
+    private GlobalEnv globalEnv;
+    @Autowired
+    private AliyunStoreOption aliyunStoreOption;
+    @Autowired
+    private StreamOption streamOption;
+    @Autowired
+    private MessageRecvHandler messageRecvHandler;
+    @Autowired
+    private UserAppService userAppService;
+
+    private void subscribeToMq() {
+        MqClient mqClient = streamOption.buildRedisClient();
+        Consumer consumer = Consumer.builder()
+                .queue(streamOption.getRecvQueue())
+                .group(streamOption.getNodeGroup())
+                .name(streamOption.getNodeId())
+                .delay(streamOption.getRecvQueueDelay())
+                .build();
+        log.info("subscribe queue: {}, group: {}, consumer: {}",
+                consumer.getQueue(), consumer.getGroup(), consumer.getName());
+
+        mqClient.subscribeQueue(
+                consumer,
+                this.messageRecvHandler,
+                new LogExceptionMessageHandler()
+        );
     }
+
+    @Override
+    public void onApplicationEvent(ApplicationReadyEvent applicationReadyEvent) {
+        loggingInputOptions();
+
+        userAppService.syncInitialAppInformation();
+        log.info("app data synced to aliyun oss");
+
+        ExecutorService executorService = Executors.newFixedThreadPool(1);
+        Future future = executorService.submit(this::subscribeToMq);
+        try {
+            future.get();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        executorService.shutdown();
+    }
+
+    private void loggingInputOptions() {
+        ...
+    }
+}
 ```
 
 当程序完成启动时，`subscribeToMq` 方法会被执行，监听消息队列。
@@ -153,14 +157,14 @@ Java 后端使用 suanpan-java-sdk 对接算盘中基于 Redis stream 的消息�
 ### 3.2 MqEventDto
 
 ```java
-    // com.xuelang.spos.mq.dto.MqEventDto
-    public class MqEventDto {
-        public static final String EMPTY_EVENT = "empty_event";
-    
-        private String event = EMPTY_EVENT;
-    
-        private JSONObject data;
-    }
+// com.xuelang.spos.mq.dto.MqEventDto
+public class MqEventDto {
+    public static final String EMPTY_EVENT = "empty_event";
+
+    private String event = EMPTY_EVENT;
+
+    private JSONObject data;
+}
 ```
 
 `MqEventDto` 与 2.4 节中的 `userInstalledData` 对应，用于接收前端传入的数据。
@@ -173,25 +177,25 @@ Java 后端使用 suanpan-java-sdk 对接算盘中基于 Redis stream 的消息�
 - 捕获异常：使用`sendErrorMessage` 方法向队列发送失败的消息
 
 ```java
-    private void dispatchEvent(MqEventDto eventDto) {
-            MqClient mqClient = streamOption.buildRedisClient();
-            try {
-                switch (eventDto.getEvent()) {
-                    case MqEventType.QUERY_INSTALLED_APP:
-                        String installedApp = aliyunStoreUserAppService.fetchInstalledAppContent();
-                        sendSuccessMessage(mqClient, eventDto.getEvent(), installedApp);
-                        break;
-                    case MqEventType.QUERY_ALL_APP:
-                        String allApp = aliyunStoreUserAppService.fetchAllAppContent();
-                        sendSuccessMessage(mqClient, eventDto.getEvent(), allApp);
-                        break;
-                   ...
-                }
-            } catch (Exception e) {
-                log.error("dispatchEvent {} failed", eventDto.getEvent());
-                sendErrorMessage(mqClient, eventDto.getEvent());
-            } finally {
-                mqClient.destroy();
+private void dispatchEvent(MqEventDto eventDto) {
+        MqClient mqClient = streamOption.buildRedisClient();
+        try {
+            switch (eventDto.getEvent()) {
+                case MqEventType.QUERY_INSTALLED_APP:
+                    String installedApp = aliyunStoreUserAppService.fetchInstalledAppContent();
+                    sendSuccessMessage(mqClient, eventDto.getEvent(), installedApp);
+                    break;
+                case MqEventType.QUERY_ALL_APP:
+                    String allApp = aliyunStoreUserAppService.fetchAllAppContent();
+                    sendSuccessMessage(mqClient, eventDto.getEvent(), allApp);
+                    break;
+                ...
             }
+        } catch (Exception e) {
+            log.error("dispatchEvent {} failed", eventDto.getEvent());
+            sendErrorMessage(mqClient, eventDto.getEvent());
+        } finally {
+            mqClient.destroy();
         }
+    }
 ```
