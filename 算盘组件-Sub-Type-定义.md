@@ -59,6 +59,7 @@ storage.json.list.code.keras # 一个list，每个元素为一段Keras相关的P
 storage.json.list.code.keras.model # 一个list，每个元素为一段Keras相关的Python代码，整合后的代码是一个Keras模型。
 storage.csv
 storage.npy # Numpy数组
+storage.npy.images # 代表图像的Numpy数组，shape为(N, H, W, C),如果图片不为同分辨率(H或C)不同，shape为(N,)，每个内部元素为单独的shape为(H, W, C)的图片Numpy数组，颜色通道为RGB。
 storage.txt
 storage.model # 通用模型
 storage.image
