@@ -2,6 +2,36 @@
 
 ## 0. 算盘前期准备
 
+### 0.1 新建算盘服务
+
+登陆算盘主页，在左侧菜单中选择 `应用部署`，右键 `我的项目` 中的目录。
+在弹出的对话框中选择 `新建服务`。
+
+<div><img src="https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/pictures/xuelang-os/step_01_create_service.png"/></div>
+<br>
+输入服务名，点击确认。
+<div><img src="https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/pictures/xuelang-os/step_02_create_service.png"/></div>
+
+
+### 0.2 新建服务组件
+
+点击全部组件上的 `加号` 按钮，选择服务组件。
+
+<div><img src="https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/pictures/xuelang-os/step_03_create_component.png"/></div>
+
+接下来的步骤和配置服务组件相关，对于前端和后端组件会分别介绍。
+
+#### 0.2.1 前端组件
+
+- 代码类型: 选择 DashboardPage
+- 自定义Docker镜像: 填入自己镜像的地址
+- 自定义入口命令: node /home/app/server.js
+- 第1操作：标签填写为“打开页面”，端口选择 7000 。
+
+<div><img src="https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/pictures/xuelang-os/step_04_edit_component.png"/></div>
+
+#### 0.2.2 后端组件
+
 todo
 
 ## 1. 准确前端镜像
