@@ -249,7 +249,7 @@ src="https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/picture
 
 这里以 Java 后端为例。
 
-- 代码类型: 选择 SupRuntime
+- 代码类型: 选择 Runtime
 - 自定义Docker镜像: 填入自己镜像的地址
 - 自定义入口命令: java -jar /home/app/app.jar
 
