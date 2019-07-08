@@ -258,7 +258,7 @@ src="https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/picture
 
 其中 app.jar 为 Spring-boot 框架打包的产物，在构建 Docker 镜像的时候被放置在了 /home/app 目录下。
 
-可以参考 spos-backend 项目中的 `Dockerfile`，也可以跟据自己项目的构建配置进行修。
+可以参考 spos-backend 项目中的 `Dockerfile`，也可以跟据自己项目的构建配置进行修改。
 
 #### 4.2.3 配置数据
 
