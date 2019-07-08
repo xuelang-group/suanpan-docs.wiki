@@ -14,13 +14,31 @@
 
 对于使用 ant design pro 的项目，修改的方法是在 document.ejs 中添加。
 
-### 1.2 docker镜像相关
+### 1.2 Docker镜像
 
 server.js 文件在使用 express 对外提供服务前，会依据算盘传入的命令行参数，替换 index.html 中的host, appId, nodeId 占位符。
 
-@邱林豪 把文件上传一下，完善。
+前端使用的 Dockerfile 如下：
 
-<div><img width="350" height="350" src="https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/pictures/xuelang-os/wechat-front.png"/></div>
+```Dockerfile
+FROM registry.cn-shanghai.aliyuncs.com/shuzhi/base_express_server:1
+WORKDIR /home/app/
+COPY dist /home/app/dist
+EXPOSE 7000
+CMD tail -f /dev/null
+```
+
+使用的基础镜像为：registry.cn-shanghai.aliyuncs.com/shuzhi/base_express_server:1。
+
+该镜像的代码可以参考：[Base_Express_Server.zip](https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/attachments/xuelang-os/Base_Express_Server.zip)
+
+构建前端镜像的步骤如下：
+
+1. 编译前端项目源码，生成 `dist` 产物。
+2. 将 Dockerfile 与 `dist` 目录放置在同一个目录下
+3. docker build -f Dockerfile -t your_tag . (依据需求，替换your_tag)
+
+构建完成后，可以将生成的镜像 push 到 Docker 镜像仓库，供设置算盘组件时使用。
 
 ## 2.初始化 sp 对象
 
