@@ -1,39 +1,5 @@
 # 雪浪OS对接
 
-## 0. 算盘前期准备
-
-### 0.1 新建算盘服务
-
-登陆算盘主页，在左侧菜单中选择 `应用部署`，右键 `我的项目` 中的目录。
-在弹出的对话框中选择 `新建服务`。
-
-<div><img src="https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/pictures/xuelang-os/step_01_create_service.png"/></div>
-<br>
-输入服务名，点击确认。
-<div><img src="https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/pictures/xuelang-os/step_02_create_service.png"/></div>
-
-
-### 0.2 新建服务组件
-
-点击全部组件上的 `加号` 按钮，选择服务组件。
-
-<div><img src="https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/pictures/xuelang-os/step_03_create_component.png"/></div>
-
-接下来的步骤和配置服务组件相关，对于前端和后端组件会分别介绍。
-
-#### 0.2.1 前端组件
-
-- 代码类型: 选择 DashboardPage
-- 自定义Docker镜像: 填入自己镜像的地址
-- 自定义入口命令: node /home/app/server.js
-- 第1操作：标签填写为“打开页面”，端口选择 7000 。
-
-<div><img src="https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/pictures/xuelang-os/step_04_edit_component.png"/></div>
-
-#### 0.2.2 后端组件
-
-todo
-
 ## 1. 准确前端镜像
 
 ### 1.1 设置算盘变量占位符
@@ -229,3 +195,79 @@ private void dispatchEvent(MqEventDto eventDto) {
         }
     }
 ```
+
+## 4. 算盘前期准备
+
+### 4.1 新建算盘服务
+
+登陆算盘主页，在左侧菜单中选择 `应用部署`，右键 `我的项目` 中的目录。
+在弹出的对话框中选择 `新建服务`。
+
+<div><img align=center height="300" src="https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/pictures/xuelang-os/step_01_create_service.png"/></div>
+<br>
+输入服务名，点击确认。
+<div><img src="https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/pictures/xuelang-os/step_02_create_service.png"/></div>
+
+
+### 4.2 新建服务组件
+
+点击全部组件上的 `加号` 按钮，选择服务组件。
+
+<div><img align=center height="200" src="https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/pictures/xuelang-os/step_03_create_component.png"/></div>
+
+接下来的步骤和配置服务组件相关，对于前端和后端组件会分别介绍。
+
+#### 4.2.1 前端组件
+
+- 代码类型: 选择 DashboardPage
+- 自定义Docker镜像: 填入自己镜像的地址
+- 自定义入口命令: node /home/app/server.js
+- 第1操作：标签填写为“打开页面”，端口选择 7000 。
+
+<div align=center><img height="400"
+src="https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/pictures/xuelang-os/step_04_edit_component.png"/></div>
+
+#### 4.2.2 后端组件
+
+这里以 Java 后端为例。
+
+- 代码类型: 选择 SupRuntime
+- 自定义Docker镜像: 填入自己镜像的地址
+- 自定义入口命令: java -jar /home/app/app.jar
+
+<div align=center><img height="200"
+src="https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/pictures/xuelang-os/step_04_edit_component_backend.png"/></div>
+
+其中 app.jar 为 Spring-boot 框架打包的产物，在构建 Docker 镜像的时候被放置在了 /home/app 目录下。
+
+可以参考 spos-backend 项目中的 `Dockerfile`，也可以跟据自己项目的构建配置进行修。
+
+#### 4.2.3 配置数据
+
+对于 1-1 关系的前端/后端组件，请依据以下截图进行设置。
+
+<div align=center><img height="300"
+src="https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/pictures/xuelang-os/step_05_edit_component_data.png"/></div>
+
+### 4.3 连接组件
+
+经过 0.2.3 的配置数据，组件已经可以相互连接。
+
+请依据以下截图，将前端/后端组件的 `输入1` 与 `输出1` 连接起来
+
+<div align=center><img height="300"
+src="https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/pictures/xuelang-os/step_06_start_deploy.png"/></div>
+
+点击部署按钮，启动服务。
+
+### 4.4 启动服务
+
+服务启动好后，组件的图标中会出现绿色的勾。
+
+<div align=center><img height="300"
+src="https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/pictures/xuelang-os/step_07_deploy_completed.png"/></div>
+
+在页面的右侧菜单中，可以参看到组件启动日志。此外，对于前端应用，可以点击 `打开界面` 按钮，访问部署后的页面。
+
+<div align=center><img height="200"
+src="https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/pictures/xuelang-os/step_07_deploy_completed_action.png"/></div>
