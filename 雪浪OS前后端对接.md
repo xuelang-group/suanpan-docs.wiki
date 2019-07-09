@@ -276,6 +276,12 @@ src="https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/picture
 <div align=center><img height="300"
 src="https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/pictures/xuelang-os/step_06_start_deploy.png"/></div>
 
+如果一个后端节点需要连接多个前端节点，除了要配置输入/输出数据，还需修改后端节点的`接收方式`。
+
+<div align=center><img height="300"
+src="https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/pictures/xuelang-os/multi_backend_output.png"/></div>
+
+
 点击部署按钮，启动服务。
 
 ### 4.4 启动服务
