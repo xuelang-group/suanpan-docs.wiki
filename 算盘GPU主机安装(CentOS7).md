@@ -78,7 +78,7 @@ Format，单击Create。
 
 ![](https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/pictures/deep_learning/16d449538b4142ef4efae225dc32a950.png)
 
-运行如下几条指令安装docker。
+运行如下几条指令安装docker，注意如果您的用户名不是“sz”，请对应的修改下面最后一条指令。
 ```
 sudo yum install -y yum-utils \
 device-mapper-persistent-data \
