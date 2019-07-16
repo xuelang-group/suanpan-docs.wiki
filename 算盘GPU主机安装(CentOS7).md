@@ -194,7 +194,17 @@ cd /root/suanpan
 chmod a+x spctl_v1.1.sh
 ./spctl_v1.1.sh start
 ```
-等待启动完成，浏览器自动打开地址 http://splocal.xuelangyun.com:30000 访问算盘。
+等待安装启动完成，会看到最后输出
+```
+...
+2019-07-16 15:16:00: initializing suanpan...63%
+2019-07-16 15:16:00: initializing suanpan...100%
+Suanpan IP is: 10.88.34.145
+updating local suanpan FQDN splocal.xuelangyun.com in /etc/hosts file...
+Now you can access suanpan from http://splocal.xuelangyun.com:30000
+Deploying suanpan finished at: 2019-07-16 15:16:00
+```
+浏览器自动打开地址 http://splocal.xuelangyun.com:30000 访问算盘，您也可以通过ip地址方式在其他机器访问算盘，比如上列中打印出来的IP地址，http://10.88.34.145:30000。
 
 如果使用完毕，需要停止算盘，执行下面命令停止算盘：
 ```
