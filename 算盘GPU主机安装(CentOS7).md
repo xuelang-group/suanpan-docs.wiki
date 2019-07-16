@@ -210,7 +210,7 @@ Deploying suanpan finished at: 2019-07-16 15:16:00
 ```
 sudo su -./spctl_v1.1.sh stop
 ```
-如果使用完毕，需要删除算盘，执行下面命令删除算盘虚拟机：
+如果使用完毕，需要删除算盘，执行下面命令删除算盘关联的文件：
 ```
 ./spctl_v1.1.sh delete
 ```
