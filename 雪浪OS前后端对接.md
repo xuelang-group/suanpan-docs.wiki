@@ -127,12 +127,6 @@ suanpan-java-sdk 使用 Github 作为 maven 公网地址。
 </dependency>
 
 <dependency>
-    <groupId>com.xuelang</groupId>
-    <artifactId>suanpan-java-sdk</artifactId>
-    <version>1.0.0</version>
-</dependency>
-
-<dependency>
     <groupId>io.lettuce</groupId>
     <artifactId>lettuce-core</artifactId>
     <version>5.1.7.RELEASE</version>
