@@ -8,3 +8,4 @@
 - [算盘模板介绍_异音_苹果分拣](https://github.com/xuelang-group/suanpan-docs/wiki/%E7%AE%97%E7%9B%98%E6%A8%A1%E6%9D%BF%E4%BB%8B%E7%BB%8D_%E5%BC%82%E9%9F%B3_%E8%8B%B9%E6%9E%9C%E5%88%86%E6%8B%A3) 电机异音检测、苹果分拣系统案例。
 ## 组件开发
 - [算盘组件 Sub Type 定义](https://github.com/xuelang-group/suanpan-docs/wiki/%E7%AE%97%E7%9B%98%E7%BB%84%E4%BB%B6-Sub-Type-%E5%AE%9A%E4%B9%89) 组件、端子类型定义。
+- [算盘组件docker模版](https://github.com/xuelang-group/suanpan-docs/wiki/docker构建模版)组件 git repo 模版
