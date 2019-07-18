@@ -55,7 +55,7 @@ CMD tail -f /dev/null
 window.spSocket = window.sp({
     url: window.appConfig.url,
     path: `/socket/${window.appConfig.appId}`
-    });
+});
 ```
 
 通过替换后的 url 以及 appId 生成 spSocket。
@@ -125,6 +125,12 @@ suanpan-java-sdk 使用 Github 作为 maven 公网地址。
     <groupId>suanpan-java-sdk</groupId>
     <version>1.0.0</version>
 </dependency>
+```
+
+使用 mvn 命令强制更新依赖
+```
+mvn clean
+mvn package -U -Dmaven.test.skip=true
 ```
 
 这是目前雪浪OS后端的代码，可以进行参考。
