@@ -55,7 +55,7 @@ CMD tail -f /dev/null
 window.spSocket = window.sp({
     url: window.appConfig.url,
     path: `/socket/${window.appConfig.appId}`
-    });
+});
 ```
 
 通过替换后的 url 以及 appId 生成 spSocket。
@@ -101,9 +101,41 @@ spSocket 的 send 方法用于前端主动向后端传递消息。
 
 Java 后端使用 suanpan-java-sdk 对接算盘中基于 Redis stream 的消息队列。
 
+suanpan-java-sdk 使用 Github 作为 maven 公网地址。
+
+添加repo
+
+```xml
+<repositories>
+    <repository>
+        <id>RockingJavaBean-maven-master-repository</id>
+        <name>RockingJavaBean-maven-master-repository</name>
+        <url>https://raw.github.com/RockingJavaBean/maven/master/</url>
+    </repository>
+
+    ...
+</repositories>
+```
+
+添加依赖
+
+```xml
+<dependency>
+    <artifactId>com.xuelang</artifactId>
+    <groupId>suanpan-java-sdk</groupId>
+    <version>1.0.0</version>
+</dependency>
+```
+
+使用 mvn 命令强制更新依赖
+```
+mvn clean
+mvn package -U -Dmaven.test.skip=true
+```
+
 这是目前雪浪OS后端的代码，可以进行参考。
 
-[spos-backend.zip](https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/attachments/xuelang-os/spos-backend-2019-07-08.zip)
+[spos-backend.zip](https://raw.githubusercontent.com/xuelang-group/suanpan-docs/master/attachments/xuelang-os/spos-backend-2019-07-18.zip)
 
 下面会先介绍一下代码中如何与前端进行交互。
 
