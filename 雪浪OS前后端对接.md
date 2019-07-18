@@ -84,8 +84,8 @@ const userInstalledData = {
 window.spSocket.send({
     eventName: `call-${window.appConfig.nodeId}`,
     data: {
-    success :true,
-    out1: JSON.stringify(userInstalledData),
+      success :true,
+      out1: JSON.stringify(userInstalledData),
     }
 });
 ```
@@ -110,7 +110,7 @@ suanpan-java-sdk 使用 Github 作为 maven 公网地址。
     <repository>
         <id>RockingJavaBean-maven-master-repository</id>
         <name>RockingJavaBean-maven-master-repository</name>
-        <url>https://raw.github.com/RockingJavaBean/maven/master/</url>
+        <url>https://raw.github.com/RockingJavaBean/maven2/master/</url>
     </repository>
 
     ...
@@ -125,9 +125,28 @@ suanpan-java-sdk 使用 Github 作为 maven 公网地址。
     <groupId>suanpan-java-sdk</groupId>
     <version>1.0.0</version>
 </dependency>
+
+<dependency>
+    <groupId>com.xuelang</groupId>
+    <artifactId>suanpan-java-sdk</artifactId>
+    <version>1.0.0</version>
+</dependency>
+
+<dependency>
+    <groupId>io.lettuce</groupId>
+    <artifactId>lettuce-core</artifactId>
+    <version>5.1.7.RELEASE</version>
+</dependency>
+
+<dependency>
+    <groupId>org.apache.commons</groupId>
+    <artifactId>commons-lang3</artifactId>
+    <version>3.9</version>
+</dependency>
 ```
 
 使用 mvn 命令强制更新依赖
+
 ```
 mvn clean
 mvn package -U -Dmaven.test.skip=true
