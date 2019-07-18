@@ -110,7 +110,7 @@ suanpan-java-sdk 使用 Github 作为 maven 公网地址。
     <repository>
         <id>RockingJavaBean-maven-master-repository</id>
         <name>RockingJavaBean-maven-master-repository</name>
-        <url>https://raw.github.com/RockingJavaBean/maven2/master/</url>
+        <url>https://raw.githubusercontent.com/RockingJavaBean/maven2/maven2/</url>
     </repository>
 
     ...
