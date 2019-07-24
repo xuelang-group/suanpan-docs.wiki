@@ -15,13 +15,21 @@ boosting按顺序训练模型，其中每个模型都从前一个模型的错误
 ### 参数设置
 **数据拆分(CSV)**：数据1比重:0.2 数据2比重:0.8
 
+![image](https://user-images.githubusercontent.com/31135695/61769468-f38e0900-ae1c-11e9-8ad5-f1cef61e6cc5.png)
+
 **K折交叉验证（KFold）**：nSplits:3
 
+![image](https://user-images.githubusercontent.com/31135695/61769515-1cae9980-ae1d-11e9-9f3a-22ad3c2e7721.png)
+
 **网格搜索（GridSearchCV）**：Param Grid:{"n_estimators":[100,200,500,1000]}  记分函数:r2
+
+![image](https://user-images.githubusercontent.com/31135695/61769538-3223c380-ae1d-11e9-9dd5-2d20e7331418.png)
 
 ### 字段选择
 **特征字段**: CRIM,ZN,INDUS,CHAS,NOX,RM,AGE,DIS,RAD,TAX,PTRATIO,B,LSTAT
 
 **标识字段**: MEDV
+
+![image](https://user-images.githubusercontent.com/31135695/61769642-84fd7b00-ae1d-11e9-9153-0863c44a83f6.png)
 
 _参数设置与字段选择根据不同的数据集灵活设置_
