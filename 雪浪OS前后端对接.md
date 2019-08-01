@@ -228,14 +228,16 @@ private void dispatchEvent(MqEventDto eventDto) {
         MqClient mqClient = streamOption.buildRedisClient();
         try {
             switch (eventDto.getEvent()) {
-                case MqEventType.QUERY_INSTALLED_APP:
+                case MqEventType.QUERY_INSTALLED_APP: {
                     String installedApp = aliyunStoreUserAppService.fetchInstalledAppContent();
                     sendSuccessMessage(mqClient, eventDto.getEvent(), installedApp);
                     break;
-                case MqEventType.QUERY_ALL_APP:
+                }
+                case MqEventType.QUERY_ALL_APP: {
                     String allApp = aliyunStoreUserAppService.fetchAllAppContent();
                     sendSuccessMessage(mqClient, eventDto.getEvent(), allApp);
                     break;
+                }
                 ...
             }
         } catch (Exception e) {
